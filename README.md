@@ -10,8 +10,9 @@ can, but only inside a narrow regime, and this repository contains the measureme
 it. Negative results are included rather than dropped, because the boundary of the regime is the
 result.
 
-**Status, 18 October 2026:** under review at IEEE Transactions on Emerging Topics in Computing. An earlier
-version is the TechRxiv preprint doi:10.36227/techrxiv.176186797.71232313/v1.
+**Status, 22 November 2026:** not under review. IEEE Transactions on Emerging Topics in Computing
+desk rejected the manuscript on 18 November 2026, and it is being revised. An earlier version is the
+TechRxiv preprint doi:10.36227/techrxiv.176186797.71232313/v1.
 
 ## Correction, October 2026
 
