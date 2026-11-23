@@ -65,17 +65,18 @@ that does both things. It is not: a confidence-threshold exit policy does both b
 controller's own numbers depend on the order the experiment's arms were run in.
 
 **Adaptivity is not free.** The controller's p99/p50 latency ratio is 5.4x, against 1.09 to 1.24x
-for every static policy. Its median sits on the shallowest exit (0.1225 s against exit 1's
-0.1210 s) while its p99 climbs to 0.660 s, between always-final's median and its p99. A latency
+for every static policy. Its median sits on the shallowest exit (0.1225 ms against exit 1's
+0.1210 ms) while its p99 climbs to 0.660 ms, between always-final's median and its p99. A latency
 SLO written against the median will be missed by the tail.
 
-**INT8 has its own narrow regime, and it interacts with the first one.** Exported in ONNX
-QOperator format the quantized exits are slower than FP32; QDQ export with correct calibration
-recovers a 2.46x speedup at the final exit, but the benefit only appears from the second exit
+**INT8 has its own narrow regime, and it interacts with the first one.** Exported with dynamic
+post-training quantization (the rows labelled `int8-QOperator` in `data/paper3_clean_dataset.json`),
+the quantized exits are slower than FP32; static QDQ export with calibration recovers a 2.47x
+speedup at the final exit, but the benefit only appears from the second exit
 onward, so quantizing the shallowest head is actively negative. The consequence matters for the
 thermal work: quantization compresses the exit ladder's latency span from 20.6x to 6.9x,
 shrinking the very range the controller trades against the cap. Calibration moves accuracy and
-not latency (0.5847 to 0.5965 s across every config, a 2% spread), and more calibration data is
+not latency (0.5847 to 0.5965 ms across every config, a 2% spread), and more calibration data is
 worse, with MinMax-256 beating MinMax-1024 by 0.69 points and MinMax-2048 by 1.08.
 
 Per-exit INT8 ratios are reported in the manuscript rather than restated here, because this
