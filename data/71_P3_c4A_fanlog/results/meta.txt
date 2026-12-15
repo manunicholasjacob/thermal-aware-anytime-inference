@@ -1,0 +1,8 @@
+start 2026-12-04T16:03:34Z
+orig_governor=performance
+/sys/class/thermal/cooling_device0 type=pwm-fan max=4
+[0;93m2026-12-04 16:03:34.551834346 [W:onnxruntime:Default, device_discovery.cc:325 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:92 ReadFileContents Failed to open file: "/sys/class/drm/card1/device/vendor"[m
+ort 1.24.4
+2025/03/19 13:41:26
+run_governor=ondemand
+end 2026-12-04T18:30:01Z rc=0

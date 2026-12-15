@@ -1,0 +1,107 @@
+== Campaigns
+  S   n=  4 order=fixed              start=50.5\,$^\circ$C gate dur=90 range=(None, None)
+  R   n= 20 order=fixed              start=50.5\,$^\circ$C gate dur=90 range=(45.2, 48.5)
+  C1  n= 45 order=fixed              start=50.5\,$^\circ$C gate (never waited) dur=90 range=(44.65, 49.05)
+  C2  n= 45 order=randomised         start=46.0\,$^\circ$C gate, max 240\,s dur=90 range=(44.1, 49.05)
+  C3  n= 40 order=randomised         start=heat to target dur=90 range=(44.65, 50.15)
+  CS  n= 21 order=alternating caps   start=none dur=60 range=(44.65, 49.6)
+  BS  n=  6 order=alternating bands  start=none dur=60 range=(45.75, 47.95)
+  total thermal runs 181; C1+C2+C3 = 130
+  C2 gate did not bind: 11/45; C3 start target missed: 4/40
+
+== R (fixed order, Sept reps), population sd
+  always-exit1   acc 19.48+-0.00 viol 8.2+-16.4 meanT 46.77+-0.91 maxT 48.17 p50 0.120 p99 0.128
+  always-exit2   acc 32.75+-0.00 viol 32.0+-14.7 meanT 48.37+-0.45 maxT 49.60 p50 0.199 p99 0.213
+  always-final   acc 33.67+-0.00 viol 62.6+-29.6 meanT 48.99+-0.62 maxT 50.15 p50 0.667 p99 0.760
+  adaptive-ctrl  acc 33.20+-0.05 viol 2.8+-0.7 meanT 47.36+-0.12 maxT 49.05 p50 0.308 p99 0.753
+
+== C1 (fixed) vs C2 (randomised), all arms
+  always-exit1   acc 19.48 -> 19.48+-0.00  viol 24.6+-22.8 -> 2.6+-5.2  meanT2 46.43+-0.52
+  always-exit2   acc 32.75 -> 32.75+-0.00  viol 9.0+-11.1 -> 13.6+-11.6  meanT2 47.01+-0.75
+  always-final   acc 33.67 -> 33.67+-0.00  viol 65.0+-28.3 -> 49.0+-28.1  meanT2 48.69+-0.92
+  adaptive-ctrl  acc 33.49 -> 26.13+-4.28  viol 1.0+-1.1 -> 17.2+-13.2  meanT2 47.77+-0.56
+  entropy-1.50   acc 34.19 -> 34.19+-0.00  viol 77.6+-2.4 -> 82.2+-4.2  meanT2 49.91+-0.85
+  entropy-2.50   acc 31.50 -> 31.50+-0.00  viol 39.6+-15.2 -> 46.2+-27.1  meanT2 48.70+-0.85
+  entropy-3.00   acc 29.09 -> 29.09+-0.00  viol 8.6+-17.2 -> 16.0+-20.8  meanT2 47.42+-1.08
+  entropy-3.50   acc 25.08 -> 25.08+-0.00  viol 0.6+-0.8 -> 7.6+-14.7  meanT2 46.77+-0.98
+  entropy-4.00   acc 20.33 -> 20.33+-0.00  viol 25.2+-11.9 -> 0.0+-0.0  meanT2 46.29+-0.31
+
+== Controller minus entropy tau=3.0
+  C2 real_acc   ctrl 26.13 ent 29.09 diff -2.96 CI [-6.56, +1.29] perm p 0.206
+  C2 mean_temp  ctrl 47.77 ent 47.42 diff +0.35 CI [-0.75, +1.38] perm p 0.603
+  C2 cap_viol_s ctrl 17.20 ent 16.00 diff +1.20 CI [-21.40, +21.80] perm p 0.952
+  C3 real_acc   ctrl 31.47 ent 29.09 diff +2.38 CI [+1.25, +3.22] strat perm p 0.0019
+  C3 mean_temp  ctrl 47.21 ent 47.45 diff -0.23 CI [-0.52, +0.07] strat perm p 0.2615
+  C3 cap_viol_s ctrl 3.55 ent 15.75 diff -12.20 CI [-17.30, -6.75] strat perm p 0.0024
+
+== C3 per target
+  target 45.5: achieved 45.97 [45.75, 46.30]; ctrl acc 33.67+-0.00 viol 0.0+-0.0; ent acc 29.09 viol 24.2+-19.8
+    unconditioned (start_how none): controller 0, entropy 3
+  target 47.0: achieved 47.07 [46.85, 47.40]; ctrl acc 31.51+-4.24 viol 5.4+-9.3; ent acc 29.09 viol 0.0+-0.0
+    unconditioned (start_how none): controller 1, entropy 0
+  target 48.5: achieved 47.84 [47.40, 47.95]; ctrl acc 33.48+-0.04 viol 1.2+-0.4; ent acc 29.09 viol 1.8+-1.2
+    unconditioned (start_how none): controller 0, entropy 0
+  target 50.0: achieved 49.71 [49.05, 50.15]; ctrl acc 27.22+-1.93 viol 7.6+-1.7; ent acc 29.09 viol 37.0+-10.1
+    unconditioned (start_how none): controller 0, entropy 0
+
+== Latch: 14/15 below, 0/5 at/above, Fisher p=0.0004
+  slope -1.65 pt/C, t=-3.74, R2=0.438, n=20
+  exception: start 47.40 acc 23.04 exit1 73%
+
+== C3 sensitivity: conditioned runs only (start_how == heat)
+  controller n=19, entropy n=17 (excluded: [('adaptive-ctrl', 47.0, 2, 47.4), ('entropy-3.00', 45.5, 1, 45.75), ('entropy-3.00', 45.5, 2, 44.65), ('entropy-3.00', 45.5, 3, 45.2)])
+  C3-cond real_acc   ctrl 31.91 ent 29.09 target-mean diff +2.91 CI [+2.50, +3.33] p 0.0001
+    per target diffs: ['45.5:+4.58', '47.0:+4.54', '48.5:+4.39', '50.0:-1.86']
+  C3-cond mean_temp  ctrl 47.15 ent 47.27 target-mean diff +0.06 CI [-0.04, +0.18] p 0.6638
+    per target diffs: ['45.5:+0.75', '47.0:+0.58', '48.5:+0.06', '50.0:-1.13']
+  C3-cond cap_viol_s ctrl 2.47 ent 11.41 target-mean diff -7.31 CI [-9.46, -4.95] p 0.0047
+    per target diffs: ['45.5:+0.00', '47.0:+0.75', '48.5:-0.60', '50.0:-29.40']
+
+== C2: controller minus each other arm (exact permutation over 252 splits)
+  always-exit1   real_acc   diff +6.65 CI [+3.06, +10.90] p 0.008
+  always-exit1   cap_viol_s diff +14.60 CI [+2.40, +27.60] p 0.087
+  always-exit1   mean_temp  diff +1.34 CI [+0.63, +1.98] p 0.016
+  always-exit2   real_acc   diff -6.62 CI [-10.22, -2.37] p 0.048
+  always-exit2   cap_viol_s diff +3.60 CI [-11.40, +19.60] p 0.714
+  always-exit2   mean_temp  diff +0.77 CI [-0.03, +1.63] p 0.135
+  always-final   real_acc   diff -7.54 CI [-11.13, -3.29] p 0.048
+  always-final   cap_viol_s diff -31.80 CI [-58.00, -3.40] p 0.087
+  always-final   mean_temp  diff -0.92 CI [-1.87, +0.00] p 0.127
+  entropy-1.50   real_acc   diff -8.06 CI [-11.66, -3.81] p 0.008
+  entropy-1.50   cap_viol_s diff -65.00 CI [-76.60, -52.40] p 0.008
+  entropy-1.50   mean_temp  diff -2.14 CI [-3.12, -1.35] p 0.008
+  entropy-2.50   real_acc   diff -5.37 CI [-8.97, -1.12] p 0.048
+  entropy-2.50   cap_viol_s diff -29.00 CI [-54.20, -1.80] p 0.095
+  entropy-2.50   mean_temp  diff -0.93 CI [-1.83, -0.05] p 0.095
+  entropy-3.00   real_acc   diff -2.96 CI [-6.56, +1.29] p 0.206
+  entropy-3.00   cap_viol_s diff +1.20 CI [-21.40, +21.80] p 0.952
+  entropy-3.00   mean_temp  diff +0.35 CI [-0.75, +1.38] p 0.603
+  entropy-3.50   real_acc   diff +1.05 CI [-2.55, +5.30] p 0.683
+  entropy-3.50   cap_viol_s diff +9.60 CI [-8.40, +25.80] p 0.405
+  entropy-3.50   mean_temp  diff +1.00 CI [-0.06, +1.90] p 0.135
+  entropy-4.00   real_acc   diff +5.80 CI [+2.20, +10.05] p 0.008
+  entropy-4.00   cap_viol_s diff +17.20 CI [+6.60, +29.40] p 0.048
+  entropy-4.00   mean_temp  diff +1.48 CI [+0.91, +2.03] p 0.008
+  tests in this table: 24 (unadjusted)
+
+== C2 controller runs: start temperature against outcome
+  rep 5 pos 1 start 45.75 gate True wait 2 acc 33.67 viol 0 exit1 0.0%
+  rep 4 pos 2 start 48.50 gate False wait 240 acc 26.43 viol 10 exit1 50.0%
+  rep 2 pos 5 start 48.50 gate False wait 240 acc 24.47 viol 14 exit1 64.5%
+  rep 3 pos 6 start 48.50 gate False wait 240 acc 20.51 viol 39 exit1 92.2%
+  rep 1 pos 9 start 45.20 gate True wait 2 acc 25.57 viol 23 exit1 54.4%
+  C2 controller starts below cap: 5, full accuracy (>=33.4%): 1; pooled with C3: 15 of 20
+  C2 gate misses: controller 3/5, entropy-3.00 1/5, all other arms 8/40
+
+== Service-time p50/p99 (ms), per-run values averaged over runs
+  always-exit1   C2 (0.11972617357969284, 0.0002614613696006054, 0.12877129623666403, 0.001986283964205112, 1.0755661252887634, 1.053782619593031, 1.1026416742039111)   C3 None
+  always-exit2   C2 (0.19737817347049713, 0.00014005574325481844, 0.20968907605856654, 0.0009748751211123189, 1.062374907078656, 1.0552508017233957, 1.0698417329358363)   C3 None
+  always-final   C2 (0.7061807438731194, 0.014399983907561373, 0.8028405061922967, 0.005211405897828442, 1.1372120688634215, 1.122525310885463, 1.1654741468129952)   C3 None
+  adaptive-ctrl  C2 (0.2398821758106351, 0.22083804933364, 0.7715766318142413, 0.02633535325205301, 4.996913835880393, 1.1692272512615722, 6.445144269695533)   C3 (0.5626295460388064, 0.2635592768831414, 0.7971989337820556, 0.15287728174412824, 2.132927931736596, 1.0910145216901914, 6.622256095330683)
+  entropy-3.00   C2 (0.3995551262050867, 0.0007018638319087064, 1.3201905372552574, 0.0033023741167988474, 3.3041638592898965, 3.291530754998758, 3.322811864102607)   C3 (0.40302834822796285, 0.001761987499232242, 1.3357248976826668, 0.007101461129082845, 3.314265575398494, 3.268926378332016, 3.343211360211013)
+  single run S controller p50 0.123 p99 0.660 ratio 5.4
+  R controller p99/p50 per run: ['1.2', '3.8', '3.7', '2.8', '3.5'] mean 3.0
+
+== Sub-saturation thermal budget (mean board temperature)
+  R always-final 48.99+-0.62  always-exit1 46.77+-0.91  gap 2.22
+  C2 always-final 48.69+-0.92  always-exit1 46.43+-0.52  gap 2.26

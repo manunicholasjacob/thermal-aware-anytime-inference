@@ -1,0 +1,34 @@
+runs: 48; gate failed to bind: 0
+
+== block A ==
+  adaptive-ctrl  acc mean   58.43 sd   6.12 n 12 | viol mean    1.33 sd   1.07 n 12 | meanT mean   47.47 sd   0.26 n 12
+  always-exit2   acc mean   57.70 sd   0.00 n 12 | viol mean    0.58 sd   0.90 n 12 | meanT mean   46.87 sd   0.79 n 12
+  always-final   acc mean   64.81 sd   0.00 n 12 | viol mean   36.17 sd  24.77 n 12 | meanT mean   48.17 sd   0.91 n 12
+  entropy-2.00   acc mean   59.65 sd   0.00 n 12 | viol mean   44.42 sd  15.44 n 12 | meanT mean   48.57 sd   0.45 n 12
+  accuracy by position: {'adaptive-ctrl': [61.23, 52.88, 62.76, 56.87], 'always-exit2': [57.7, 57.7, 57.7, 57.7], 'always-final': [64.81, 64.81, 64.81, 64.81], 'entropy-2.00': [59.65, 59.65, 59.65, 59.65]}
+
+  accuracy by position: {}
+  adaptive-ctrl vs entropy-3.00: missing data
+
+[A] adaptive-ctrl minus always-final
+  real_acc   diff   -6.38  boot95 [-9.99, -3.38]  perm p 0.0001
+             paired by rep: mean   -6.38  sign-flip p 0.0017  (n 12)
+  cap_viol_s diff  -34.83  boot95 [-47.75, -21.33]  perm p 0.0003
+             paired by rep: mean  -34.83  sign-flip p 0.0042  (n 12)
+  mean_temp  diff   -0.71  boot95 [-1.19, -0.15]  perm p 0.0182
+             paired by rep: mean   -0.71  sign-flip p 0.0285  (n 12)
+  entropy-3.00 vs always-final: missing data
+  adaptive-ctrl vs ctrl-band1: missing data
+  adaptive-ctrl vs ctrl-band6: missing data
+  adaptive-ctrl vs always-exit2: missing data
+
+== start-temperature strata (block A, adaptive-ctrl and entropy-3.00) ==
+  adaptive-ctrl  start < 49 C: n 12  acc 58.43  runs at >= 33% acc: 12/12
+
+== ladder 2 comparisons (12 reps each, Williams-balanced) ==
+adaptive-ctrl minus entropy-2.00  real_acc     -1.22 boot95 [-4.82,+1.80] perm p 0.5618
+adaptive-ctrl minus entropy-2.00  cap_viol_s  -43.08 boot95 [-50.00,-33.08] perm p 0.0000
+adaptive-ctrl minus entropy-2.00  mean_temp    -1.11 boot95 [-1.36,-0.81] perm p 0.0000
+adaptive-ctrl minus always-exit2  real_acc     +0.73 boot95 [-2.79,+3.69] perm p 0.7152
+adaptive-ctrl minus always-exit2  cap_viol_s   +0.75 boot95 [+0.00,+1.50] perm p 0.1160
+adaptive-ctrl minus always-exit2  mean_temp    +0.60 boot95 [+0.14,+1.06] perm p 0.0211

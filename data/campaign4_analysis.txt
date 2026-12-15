@@ -1,0 +1,67 @@
+runs: 112; gate failed to bind: 0
+
+== block A ==
+  adaptive-ctrl  acc mean   32.09 sd   2.69 n 20 | viol mean    1.20 sd   0.83 n 20 | meanT mean   47.33 sd   0.27 n 20
+  always-exit1   acc mean   19.48 sd   0.00 n 20 | viol mean    0.00 sd   0.00 n 20 | meanT mean   45.99 sd   0.82 n 20
+  always-final   acc mean   33.67 sd   0.00 n 20 | viol mean   34.10 sd  26.89 n 20 | meanT mean   48.25 sd   0.76 n 20
+  entropy-3.00   acc mean   29.09 sd   0.00 n 20 | viol mean   26.40 sd  19.63 n 20 | meanT mean   48.05 sd   0.81 n 20
+  accuracy by position: {'adaptive-ctrl': [30.83, 33.38, 30.9, 33.25], 'always-exit1': [19.48, 19.48, 19.48, 19.48], 'always-final': [33.67, 33.67, 33.67, 33.67], 'entropy-3.00': [29.09, 29.09, 29.09, 29.09]}
+
+== block B ==
+  adaptive-ctrl  acc mean   30.77 sd   2.54 n 8 | viol mean    1.88 sd   0.83 n 8 | meanT mean   47.67 sd   0.17 n 8
+  always-exit2   acc mean   32.75 sd   0.00 n 8 | viol mean    0.12 sd   0.35 n 8 | meanT mean   47.10 sd   0.70 n 8
+  ctrl-band1     acc mean   32.30 sd   0.73 n 8 | viol mean   26.75 sd   3.69 n 8 | meanT mean   48.45 sd   0.05 n 8
+  ctrl-band6     acc mean   32.05 sd   1.49 n 8 | viol mean    1.25 sd   0.71 n 8 | meanT mean   47.58 sd   0.24 n 8
+  accuracy by position: {'adaptive-ctrl': [30.0, 30.63, 31.75, 30.69], 'always-exit2': [32.75, 32.75, 32.75, 32.75], 'ctrl-band1': [32.23, 31.41, 33.08, 32.49], 'ctrl-band6': [33.23, 32.35, 31.48, 31.13]}
+
+[A] adaptive-ctrl minus entropy-3.00
+  real_acc   diff   +3.00  boot95 [+1.71, +4.00]  perm p 0.0001
+             paired by rep: mean   +3.00  sign-flip p 0.0001  (n 20)
+  cap_viol_s diff  -25.20  boot95 [-33.40, -16.85]  perm p 0.0000
+             paired by rep: mean  -25.20  sign-flip p 0.0000  (n 20)
+  mean_temp  diff   -0.72  boot95 [-1.07, -0.34]  perm p 0.0008
+             paired by rep: mean   -0.72  sign-flip p 0.0026  (n 20)
+
+[A] adaptive-ctrl minus always-final
+  real_acc   diff   -1.58  boot95 [-2.87, -0.60]  perm p 0.0000
+             paired by rep: mean   -1.58  sign-flip p 0.0000  (n 20)
+  cap_viol_s diff  -32.90  boot95 [-44.35, -21.65]  perm p 0.0000
+             paired by rep: mean  -32.90  sign-flip p 0.0000  (n 20)
+  mean_temp  diff   -0.92  boot95 [-1.26, -0.57]  perm p 0.0000
+             paired by rep: mean   -0.92  sign-flip p 0.0005  (n 20)
+
+[A] entropy-3.00 minus always-final
+  real_acc   diff   -4.58  boot95 [-4.58, -4.58]  perm p 0.0000
+             paired by rep: mean   -4.58  sign-flip p 0.0000  (n 20)
+  cap_viol_s diff   -7.70  boot95 [-21.95, +7.20]  perm p 0.3088
+             paired by rep: mean   -7.70  sign-flip p 0.3173  (n 20)
+  mean_temp  diff   -0.20  boot95 [-0.68, +0.26]  perm p 0.4266
+             paired by rep: mean   -0.20  sign-flip p 0.4264  (n 20)
+
+[B] adaptive-ctrl minus ctrl-band1
+  real_acc   diff   -1.53  boot95 [-3.28, +0.16]  perm p 0.1262
+             paired by rep: mean   -1.53  sign-flip p 0.1075  (n 8)
+  cap_viol_s diff  -24.88  boot95 [-27.25, -22.25]  perm p 0.0001
+             paired by rep: mean  -24.88  sign-flip p 0.0064  (n 8)
+  mean_temp  diff   -0.78  boot95 [-0.90, -0.67]  perm p 0.0001
+             paired by rep: mean   -0.78  sign-flip p 0.0082  (n 8)
+
+[B] adaptive-ctrl minus ctrl-band6
+  real_acc   diff   -1.28  boot95 [-3.19, +0.57]  perm p 0.2343
+             paired by rep: mean   -1.28  sign-flip p 0.1180  (n 8)
+  cap_viol_s diff   +0.62  boot95 [-0.12, +1.38]  perm p 0.2284
+             paired by rep: mean   +0.62  sign-flip p 0.2450  (n 8)
+  mean_temp  diff   +0.09  boot95 [-0.10, +0.28]  perm p 0.4029
+             paired by rep: mean   +0.09  sign-flip p 0.2526  (n 8)
+
+[B] adaptive-ctrl minus always-exit2
+  real_acc   diff   -1.98  boot95 [-3.72, -0.36]  perm p 0.0750
+             paired by rep: mean   -1.98  sign-flip p 0.1308  (n 8)
+  cap_viol_s diff   +1.75  boot95 [+1.12, +2.38]  perm p 0.0011
+             paired by rep: mean   +1.75  sign-flip p 0.0073  (n 8)
+  mean_temp  diff   +0.57  boot95 [+0.22, +1.09]  perm p 0.0010
+             paired by rep: mean   +0.57  sign-flip p 0.0152  (n 8)
+
+== start-temperature strata (block A, adaptive-ctrl and entropy-3.00) ==
+  adaptive-ctrl  start < 49 C: n 20  acc 32.09  runs at >= 33% acc: 12/20
+  entropy-3.00   start < 49 C: n 20  acc 29.09  runs at >= 33% acc: 0/20

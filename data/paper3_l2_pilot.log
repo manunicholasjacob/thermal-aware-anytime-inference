@@ -1,0 +1,8 @@
+[0;93m2026-11-23 10:22:32.825006491 [W:onnxruntime:Default, device_discovery.cc:325 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:92 ReadFileContents Failed to open file: "/sys/class/drm/card1/device/vendor"[m
+sat exit1 13946 inf/s peak 58.4
+sat exit2 7712 inf/s peak 58.4
+sat final 2680 inf/s peak 56.75
+rate 1000
+always-final acc 64.81 meanT 48.6 viol 43
+always-exit2 acc 57.7 meanT 46.7 viol 0
+wrote /home/manu/paper3_l2_pilot.json

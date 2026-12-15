@@ -1,0 +1,53 @@
+[0;93m2026-11-24 14:38:27.969151960 [W:onnxruntime:Default, device_discovery.cc:325 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:92 ReadFileContents Failed to open file: "/sys/class/drm/card1/device/vendor"[m
+campaign 4: 12 reps x 4 arms, seed 20261122, position counts {'adaptive-ctrl': [3, 3, 3, 3], 'entropy-2.00': [3, 3, 3, 3], 'always-final': [3, 3, 3, 3], 'always-exit2': [3, 3, 3, 3]}
+ambient gate: 43.0 C <= 46.5 after 0.0 min
+block B: 0 reps x 4 arms ['adaptive-ctrl', 'always-exit2', 'ctrl-band1', 'ctrl-band6']
+[A rep 1/1] always-final   acc= 64.81 meanT=46.32 viol=  1s startT=43.00
+[A rep 1/2] entropy-2.00   acc= 59.65 meanT=48.76 viol= 52s startT=45.20
+[A rep 1/3] always-exit2   acc= 57.70 meanT=46.21 viol=  0s startT=44.10
+[A rep 1/4] adaptive-ctrl  acc= 52.62 meanT=47.48 viol=  2s startT=45.20
+[A rep 2/1] always-exit2   acc= 57.70 meanT=47.50 viol=  1s startT=45.75
+[A rep 2/2] always-final   acc= 64.81 meanT=48.81 viol= 49s startT=45.75
+[A rep 2/3] adaptive-ctrl  acc= 60.14 meanT=47.61 viol=  1s startT=45.20
+[A rep 2/4] entropy-2.00   acc= 59.65 meanT=48.80 viol= 47s startT=45.75
+[A rep 3/1] entropy-2.00   acc= 59.65 meanT=48.69 viol= 50s startT=45.20
+[A rep 3/2] adaptive-ctrl  acc= 53.71 meanT=47.67 viol=  2s startT=45.20
+[A rep 3/3] always-final   acc= 64.81 meanT=48.51 viol= 34s startT=45.75
+[A rep 3/4] always-exit2   acc= 57.70 meanT=46.54 viol=  0s startT=45.20
+[A rep 4/1] adaptive-ctrl  acc= 59.13 meanT=47.55 viol=  1s startT=45.75
+[A rep 4/2] always-exit2   acc= 57.70 meanT=47.75 viol=  2s startT=45.75
+[A rep 4/3] entropy-2.00   acc= 59.65 meanT=48.97 viol= 60s startT=45.75
+[A rep 4/4] always-final   acc= 64.81 meanT=48.44 viol= 38s startT=45.20
+[A rep 5/1] always-final   acc= 64.81 meanT=47.24 viol=  0s startT=45.75
+[A rep 5/2] entropy-2.00   acc= 59.65 meanT=48.45 viol= 43s startT=44.65
+[A rep 5/3] adaptive-ctrl  acc= 64.81 meanT=47.20 viol=  0s startT=45.20
+[A rep 5/4] always-exit2   acc= 57.70 meanT=45.87 viol=  0s startT=44.65
+[A rep 6/1] entropy-2.00   acc= 59.65 meanT=48.74 viol= 50s startT=45.20
+[A rep 6/2] always-exit2   acc= 57.70 meanT=46.73 viol=  0s startT=45.75
+[A rep 6/3] always-final   acc= 64.81 meanT=49.00 viol= 68s startT=45.75
+[A rep 6/4] adaptive-ctrl  acc= 58.63 meanT=47.22 viol=  1s startT=45.20
+[A rep 7/1] always-exit2   acc= 57.70 meanT=47.79 viol=  2s startT=45.75
+[A rep 7/2] adaptive-ctrl  acc= 43.15 meanT=48.00 viol=  4s startT=45.75
+[A rep 7/3] entropy-2.00   acc= 59.65 meanT=48.76 viol= 48s startT=45.20
+[A rep 7/4] always-final   acc= 64.81 meanT=48.62 viol= 45s startT=44.65
+[A rep 8/1] adaptive-ctrl  acc= 64.81 meanT=47.04 viol=  0s startT=45.20
+[A rep 8/2] always-final   acc= 64.81 meanT=47.93 viol= 27s startT=44.10
+[A rep 8/3] always-exit2   acc= 57.70 meanT=45.90 viol=  0s startT=44.65
+[A rep 8/4] entropy-2.00   acc= 59.65 meanT=48.75 viol= 51s startT=45.20
+[A rep 9/1] adaptive-ctrl  acc= 59.75 meanT=47.48 viol=  1s startT=45.75
+[A rep 9/2] always-exit2   acc= 57.70 meanT=47.72 viol=  0s startT=45.75
+[A rep 9/3] entropy-2.00   acc= 59.65 meanT=48.91 viol= 55s startT=45.75
+[A rep 9/4] always-final   acc= 64.81 meanT=48.59 viol= 48s startT=45.20
+[A rep 10/1] entropy-2.00   acc= 59.65 meanT=47.31 viol=  0s startT=45.75
+[A rep 10/2] adaptive-ctrl  acc= 61.79 meanT=47.25 viol=  2s startT=43.55
+[A rep 10/3] always-final   acc= 64.81 meanT=48.87 viol= 56s startT=45.75
+[A rep 10/4] always-exit2   acc= 57.70 meanT=46.73 viol=  0s startT=45.75
+[A rep 11/1] always-exit2   acc= 57.70 meanT=47.72 viol=  2s startT=45.75
+[A rep 11/2] always-final   acc= 64.81 meanT=48.98 viol= 68s startT=45.75
+[A rep 11/3] adaptive-ctrl  acc= 63.32 meanT=47.50 viol=  1s startT=44.65
+[A rep 11/4] entropy-2.00   acc= 59.65 meanT=48.59 viol= 43s startT=44.10
+[A rep 12/1] always-final   acc= 64.81 meanT=46.78 viol=  0s startT=45.20
+[A rep 12/2] entropy-2.00   acc= 59.65 meanT=48.18 viol= 34s startT=43.55
+[A rep 12/3] always-exit2   acc= 57.70 meanT=45.93 viol=  0s startT=45.75
+[A rep 12/4] adaptive-ctrl  acc= 59.35 meanT=47.63 viol=  1s startT=45.20
+done: 48 runs, gate failed to bind on 0

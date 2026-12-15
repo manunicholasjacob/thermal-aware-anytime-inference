@@ -1,0 +1,10 @@
+Extra (computed 5 Dec 04:20Z on the Pi from c4fan_runs.json and sidecar_1hz.csv; not pre-registered, descriptive):
+fan state at run start (nearest 1 Hz sample), over-cap seconds by it, median clocks under ondemand
+adaptive-ctrl fan on at start 4 of 20; over-cap fan-on-start 0.0, fan-off-start 1.6; median cpu0 MHz 1850, arm MHz 2050
+entropy-3.00 fan on at start 2 of 20; over-cap fan-on-start 0.0, fan-off-start 10.9; median cpu0 MHz 1900, arm MHz 2100
+always-final fan on at start 1 of 20; over-cap fan-on-start 0.0, fan-off-start 36.7; median cpu0 MHz 2100, arm MHz 2200
+always-exit2 fan on at start 1 of 20; over-cap fan-on-start 0.0, fan-off-start 0.0; median cpu0 MHz 1700, arm MHz 1900
+C4 Nov block A (same harness, fan not logged), for comparison:
+always-final mean acc 33.67 over-cap 34.1 s maxT 49.71
+entropy-3.00 mean acc 29.09 over-cap 26.4 s maxT 49.55
+adaptive-ctrl mean acc 32.09 over-cap 1.2 s maxT 48.86

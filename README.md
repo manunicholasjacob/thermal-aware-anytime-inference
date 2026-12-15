@@ -124,6 +124,49 @@ paper/
                                 generated, committed as generated
 ```
 
+## Records added in December 2026
+
+These support the revised manuscript (campaign C4, the second exit ladder L2, the saturation and 56 C cap records E0 and
+E0b, the L2 pilot, and the December rerun of C4 block A).
+
+```
+plans/
+  SPEC_campaign4.md             the C4 plan, written before the campaign
+data/
+  paper3_campaign4_powered.json, paper3_campaign4.log, campaign4_analysis.txt
+                                C4 (Williams-balanced comparison)
+  paper3_e0_records.json, paper3_e0.log
+                                E0 (saturation, 45 s windows, and the non-binding 56 C cap)
+  paper3_e0b_settled.json, paper3_e0b.log
+                                E0b (saturation with 300 s windows, so peaks settle)
+  paper3_l2_pilot.json, paper3_l2_pilot.log
+                                L2 pilot
+  paper3_ladder2_campaign.json, paper3_ladder2_campaign.log, ladder2_campaign_analysis.txt,
+  ladder2_comparisons_30nov.txt
+                                L2 campaign
+  ladder2_results.json, requant_results.json, entropy_table.json, paper3_entropy_summary.json
+                                second-ladder accuracy, requantization and threshold matching
+  71_P3_c4A_fanlog/             December rerun of C4 block A with fan state and CPU clock
+                                logged at 1 Hz (README.txt, harness, per-run records,
+                                sidecar_1hz.csv, summaries)
+code/
+  paper3_campaign4_powered.py, analyze_campaign4.py, paper3_e0_records.py,
+  paper3_e0b_settled.py, paper3_l2_pilot.py, paper3_ladder2_campaign.py, train_ladder2.py,
+  make_l2_modules.py, requant.py, entropy_table.py, fill_reps_pop.py,
+  gen_fig_p3b_rev.py, gen_fig_p3c_rev.py
+analysis/
+  p3_new_numbers.py, p3_revision_numbers.py, p3_l2_compare.py, p3_dec_rerun_numbers.py
+                                macro and table generators for the revised manuscript
+paper/
+  numbers_new.tex, numbers_rev.tex, numbers_dec.tex
+                                generated, committed as generated
+```
+
+The scripts in `analysis/` and `code/fill_reps_pop.py` write their `numbers_*.tex` file to the
+repository's top level rather than to `paper/`; compare that output with the committed copy in
+`paper/`. `paper/numbers_reps.tex` now comes from `fill_reps_pop.py` (population standard
+deviation), not `fill_reps.py`.
+
 ## Reproducing
 
 Python 3.11 or newer, standard library only, plus `matplotlib` for the figures.

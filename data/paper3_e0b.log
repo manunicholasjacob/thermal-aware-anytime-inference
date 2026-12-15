@@ -1,0 +1,8 @@
+[0;93m2026-11-23 08:07:47.586425321 [W:onnxruntime:Default, device_discovery.cc:325 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:92 ReadFileContents Failed to open file: "/sys/class/drm/card1/device/vendor"[m
+sat300 qdq_clean exit1 start 46.3 peak 60.6 thr 34080/s
+sat300 qdq_clean exit2 start 47.4 peak 60.0 thr 18246/s
+sat300 qdq_clean final start 48.0 peak 59.5 thr 3839/s
+sat300 fp32      exit1 start 48.0 peak 62.8 thr 37681/s
+sat300 fp32      exit2 start 48.0 peak 61.7 thr 11426/s
+sat300 fp32      final start 48.0 peak 61.1 thr 1631/s
+wrote /home/manu/paper3_e0b_settled.json

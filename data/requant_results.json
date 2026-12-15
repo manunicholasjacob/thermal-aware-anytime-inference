@@ -1,0 +1,11 @@
+{
+ "exit1_pc_minmax": 22.25,
+ "exit1_pc_entropy": 22.25,
+ "exit1_pc_percentile": 29.17,
+ "exit2_pc_minmax": 48.88,
+ "exit2_pc_entropy": 48.88,
+ "exit2_pc_percentile": 57.699999999999996,
+ "final_pc_minmax": 56.49999999999999,
+ "final_pc_entropy": 56.49999999999999,
+ "final_pc_percentile": 64.81
+}
