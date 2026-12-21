@@ -15,9 +15,47 @@ Systems (submitted 15 December 2026). IEEE Transactions on Emerging Topics in Co
 an earlier version on 18 November 2026. An earlier version is the
 TechRxiv preprint doi:10.36227/techrxiv.176186797.71232313/v1.
 
-## Correction, October 2026
+## Update, December 2026: the October correction went too far
+
+The October correction below says the controller is dominated by a confidence-threshold exit.
+That rested on campaign 2 alone: five runs per arm, randomised order, no control of starting
+temperature. Recomputed from `data/paper3_entropy_sweep2.json`, the controller's 2.96-point
+accuracy deficit there has an exact permutation p of 0.21, and its 0.35 C higher mean
+temperature has p = 0.60. Neither difference is resolved, so "dominated" was not supported.
+
+Two later campaigns were built to settle the comparison, and both put the controller ahead of
+the entropy threshold of 3.0:
+
+- **Campaign C4, block A** (`data/paper3_campaign4_powered.json`, analysis in
+  `data/campaign4_analysis.txt`). Twenty runs per arm in a Williams-balanced order: every arm
+  runs in every position, and follows every other arm, five times. The controller was 3.00
+  points more accurate (bootstrap 95% CI +1.71 to +4.00) and spent 25.2 fewer seconds over
+  the 49 C cap.
+- **The December rerun of C4 block A** (`data/71_P3_c4A_fanlog/`), with fan state and CPU clock
+  logged at 1 Hz. The controller was 4.16 points more accurate, ahead in all 20 pairs, and
+  spent 8.6 fewer seconds over the cap.
+
+What the newer data does not say:
+
+- **The controller is still not the only policy that is accurate and thermally safe.** A static
+  second exit (always-exit2) is comparable. In the December rerun it was 0.49 points less
+  accurate than the controller, with no seconds over the cap and a mean temperature 1.05 C
+  lower. In C4 block B (eight runs per arm) it was 1.98 points more accurate.
+- **No C4 or December run started hot.** Every run began between 43.55 and 45.75 C. In
+  campaign 3 the five controller runs that started at or above 49 C averaged 27.22%, below
+  the threshold policy's 29.09%, although they spent 7.6 s over the cap against its 37.0 s.
+- **On the second exit ladder (L2)**, the controller's accuracy was not distinguishable from
+  an entropy threshold of 2.0 (-1.22 points, CI -4.82 to +1.80, 12 runs per arm), while it
+  spent 43.1 fewer seconds over the cap (`data/ladder2_comparisons_30nov.txt`).
+
+The statement that holds in every campaign: the controller's ranking against a
+confidence-threshold exit moved between campaigns, and a static second exit matched it and
+ran cooler. The revised manuscript uses the C4 framing.
+
+## Correction, October 2026 (partly superseded, see the December update above)
 
 **The controller result below was wrong, and the corrected version is the opposite.**
+*(December 2026: the original claim was wrong, but "the opposite" overstated it. See above.)*
 This section is kept at the top rather than folded into the history, because the
 original claim was public and people may have read it.
 
@@ -29,12 +67,17 @@ explains why.
 
 **What is true:**
 
-- The adaptive controller is **not** the only policy that does both things, and it is
+- The adaptive controller is **not** the only policy that does both things~~, and it is
   **dominated** by a standard confidence-threshold exit policy of the kind BranchyNet
   introduced. At an entropy threshold of 3.0 that baseline reaches 29.09% accuracy at
-  47.42 C against the controller's 26.13% at 47.77 C: more accurate *and* cooler.
+  47.42 C against the controller's 26.13% at 47.77 C: more accurate *and* cooler~~.
+  **SUPERSEDED, December 2026.** Those campaign 2 means are correct, but neither
+  difference is statistically resolved (p = 0.21 and 0.60), and the balanced campaign C4
+  and its December rerun put the controller ahead of the same threshold policy.
 - **The thermal cap acts as a latch.** The controller held full final-exit accuracy in
   14 of 15 runs that began below the 49 C cap, and in 0 of 5 that began at or above it.
+  *(December 2026: this is campaign 3. Starting below the cap is not sufficient on its own.
+  In C4 block A every run started below it, and 12 of 20 controller runs reached 33%.)*
 - **The accuracy cliff is at the first exit, not the second.** Moving from 100% to 75%
   of requests on the final exit costs 0.23 accuracy points, because the second exit is
   worth 32.75 against the final exit's 33.65. Accuracy only collapses when the
@@ -43,7 +86,8 @@ explains why.
 - **A single run cannot characterise this controller**, and neither can a campaign with
   a fixed arm order. Across the original run and the two later campaigns the same
   controller, on the same board under the same cap and request rate, measured 23.9%,
-  33.49% and 26.13%.
+  33.49% and 26.13%. *(December 2026: campaign 3, C4 block A and the December rerun
+  measured 31.47%, 32.09% and 33.24%.)*
 
 The original claim is left in place below, marked, so the correction can be checked
 against what it corrects. Data for all three campaigns is in `data/`, and the harnesses
@@ -62,8 +106,11 @@ controller converges to the deepest exit and behaves exactly like the static pol
 fallback on accuracy** (originally measured at 2 s of cap violations against 80 s for
 always-final, and 23.9% against 19.5%). ~~That is the regime where anytime inference pays.~~
 **SUPERSEDED, see the Correction above.** The original sentence claimed this was the only policy
-that does both things. It is not: a confidence-threshold exit policy does both better, and the
+that does both things. It is not~~: a confidence-threshold exit policy does both better~~, and the
 controller's own numbers depend on the order the experiment's arms were run in.
+*(December 2026: the struck clause is itself superseded. In the balanced campaigns the
+controller beat the confidence-threshold policy; the policy that matches it is a static second
+exit. See the December update at the top.)*
 
 **Adaptivity is not free.** The controller's p99/p50 latency ratio is 5.4x, against 1.09 to 1.24x
 for every static policy. Its median sits on the shallowest exit (0.1225 ms against exit 1's
@@ -116,7 +163,7 @@ code/
   paper3_entropy_sweep.py       campaign 1 and the entropy-cascade policy
   paper3_entropy_sweep2.py      campaign 2, randomised and position-balanced order
   paper3_ratchet_sweep.py       campaign 3, starting temperature driven to targets
-  paper3_entropy_analyze.py     the dominance analysis
+  paper3_entropy_analyze.py     the campaign 2 dominance analysis (superseded by C4)
   paper3_ratchet_analyze.py     the two-slope test, written before the data existed
   gen_fig_p3.py, gen_fig_p3b.py, gen_fig_p3c.py
                                 figures
