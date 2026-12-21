@@ -135,6 +135,8 @@ repository ships the calibration sweep and the controller runs, not the per-exit
 ```
 data/
   onnx_models.tgz               the exported exit heads, FP32 and both INT8 formats
+  onnx_models_ladder2.tgz       the second exit ladder (MobileNetV3, CIFAR-100): exit heads and final
+                                model, FP32 and QDQ INT8; SHA-256 in onnx_models_ladder2.sha256
   paper3_clean_dataset.json     the evaluation subset, after cleaning
   paper3_controller_results.json  controller runs at both thermal caps
   paper3_qdq_calib.json         calibration sweep, MinMax at 256/1024/2048
